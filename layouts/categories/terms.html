@@ -1,0 +1,37 @@
+{{ define "main" }}
+
+<section class="resume-section p-3 p-lg-5">
+
+  <div class="category-page">
+
+    <h1 class="mb-5">Categories</h1>
+
+    <div class="row">
+
+      {{ range .Data.Terms.Alphabetical }}
+
+      <div class="col-12 col-md-6 col-xl-4 mb-4">
+
+        <a href="{{ .Page.RelPermalink }}"
+           class="category-card">
+
+          <h3>{{ .Page.LinkTitle }}</h3>
+
+          <p>
+            {{ .Count }}
+            {{ if eq .Count 1 }}project{{ else }}projects{{ end }}
+          </p>
+
+        </a>
+
+      </div>
+
+      {{ end }}
+
+    </div>
+
+  </div>
+
+</section>
+
+{{ end }}

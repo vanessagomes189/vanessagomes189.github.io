@@ -1,0 +1,35 @@
+/* =========================
+   ABOUT PAGE
+   ========================= */
+
+/* Texto introdutório */
+#About h1 + p {
+  font-size: 1.15rem !important;
+  line-height: 1.8 !important;
+  margin-top: 0.8rem !important;
+}
+
+/* Subtítulos do About */
+#professional-interests,
+#education {
+  font-family: "Open Sans", sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  font-weight: 700 !important;
+
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+
+  color: #3B5875 !important;
+
+  margin-top: 4rem !important;
+  margin-bottom: 1.3rem !important;
+}
+
+/* Texto abaixo dos subtítulos */
+#professional-interests + p,
+#education + p {
+  font-size: 1.15rem !important;
+  line-height: 1.8 !important;
+  margin-bottom: 0 !important;
+}

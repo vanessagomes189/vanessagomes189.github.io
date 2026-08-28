@@ -1,0 +1,130 @@
+/* =========================
+   ABOUT PAGE
+   ========================= */
+
+/* Espaço abaixo do título principal */
+section#About h1 {
+  margin-bottom: 1.4rem !important;
+}
+
+/* Texto normal */
+section#About .my-auto > p {
+  font-size: 1.15rem !important;
+  line-height: 1.8 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Professional Interests e Education */
+#professional-interests,
+#education {
+  font-family: "Open Sans", sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+
+  text-transform: uppercase !important;
+  letter-spacing: 0.10em !important;
+  color: #3B5875 !important;
+
+  margin-top: 4rem !important;
+  margin-bottom: 1.3rem !important;
+}
+
+/* Featured project badge */
+
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.featured-badge {
+  display: inline-block;
+
+  font-family: "Open Sans", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #ffffff;
+  background-color: #3B5875;
+
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.3rem;
+
+  vertical-align: middle;
+}
+
+.project-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-card-header .card-title {
+  margin-bottom: 0.75rem;
+}
+
+.personal-project-badge {
+  flex-shrink: 0;
+  font-family: "Open Sans", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #3B5875;
+  background-color: #f3f6f9;
+  border: 1px solid #cbd5df;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.45rem;
+}
+
+/* ESMA architecture diagrams */
+.project-content img[src*="esma-architecture"] {
+  display: block;
+  margin-left: 4rem;
+  margin-top: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+
+/* Small alignment adjustment for the second diagram */
+.project-content img[src*="esma-architecture-2part"] {
+  transform: translateX(-45px);
+  margin-bottom: 2.2rem;
+}
+
+@media (max-width: 768px) {
+  .project-content img[src*="esma-architecture"] {
+    margin-left: 0;
+  }
+}
+
+
+/* Project navigation */
+.project-detail {
+  position: relative;
+}
+
+.back-to-projects {
+  font-family: "Open Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3B5875;
+  text-decoration: none;
+}
+
+.back-to-projects:hover {
+  color: #4B6E94;
+  text-decoration: none;
+}
+
+.back-to-projects-top {
+  position: absolute;
+  top: 1.25rem;
+  right: 2rem;
+  z-index: 10;
+}

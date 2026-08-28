@@ -1,0 +1,49 @@
+{{ define "main" }}
+
+<section class="resume-section p-3 p-lg-5">
+
+  <a href="{{ "projects/" | relURL }}"
+     class="back-to-projects back-to-projects-top">
+    ← Back to Projects
+  </a>
+
+  <div class="project-detail">
+
+    <h1 class="mb-3">{{ .Title }}</h1>
+
+    {{ with .Params.description }}
+    <p class="project-lead">{{ . }}</p>
+    {{ end }}
+
+    {{ with .Params.categories }}
+    <div class="mb-3">
+      {{ range . }}
+      <a class="project-category"
+         href="{{ (printf "/categories/%s/" (. | urlize)) | relURL }}">
+        {{ . }}
+      </a>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ with .Params.tags }}
+    <div class="project-tags mb-4">
+      {{ range . }}
+      <span class="project-tag">{{ . }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    <div class="project-content">
+      {{ .Content }}
+    </div>
+
+    <a href="{{ "projects/" | relURL }}" class="back-to-projects back-to-projects-bottom">
+      ← Back to Projects
+    </a>
+
+  </div>
+
+</section>
+
+{{ end }}

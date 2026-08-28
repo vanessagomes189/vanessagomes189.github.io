@@ -1,0 +1,40 @@
+baseURL = "https://vanessagomes189.github.io/"
+locale = "en-US"
+title = "Vanessa Gomes"
+theme = "hugo-resume"
+
+[params]
+address = "Braga, Portugal"
+firstName = "Vanessa"
+lastName = "Gomes"
+profileImage = "img/IN 011.jpeg"
+
+showQr = false
+showContact = false
+showBoards = false
+showCertifications = false
+showSocializations = true
+
+sections = []
+
+[[params.handles]]
+name = "LinkedIn"
+link = "https://www.linkedin.com/in/vanessagomesds/"
+
+[[params.handles]]
+name = "GitHub"
+link = "https://github.com/vanessagomes189"
+
+[outputs]
+home = ["HTML", "JSON"]
+
+[mediaTypes]
+  [mediaTypes."text/vcard"]
+    suffixes = ["vcf"]
+
+[outputFormats]
+  [outputFormats.VCard]
+    mediaType = "text/vcard"
+    baseName = "contact"
+    isPlainText = true
+    notAlternative = true
