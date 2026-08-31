@@ -521,3 +521,11 @@ section#About .my-auto > p {
   }*/
 
 }
+
+img[alt="Portuguese Legislative Elections 2019 Explorer"] {
+  display: block;
+  width: 100%;
+  max-width: 755px;
+  height: auto;
+  margin: 1.5rem auto;
+}

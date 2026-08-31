@@ -38,3 +38,8 @@ home = ["HTML", "JSON"]
     baseName = "contact"
     isPlainText = true
     notAlternative = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
