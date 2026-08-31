@@ -8,10 +8,9 @@ categories:
 
 tags:
   - Python
-  - GUI
   - Data Visualization
   - Data Analysis
-  - Desktop Application
+  - OOP
 ---
 
 **Individual Project**
