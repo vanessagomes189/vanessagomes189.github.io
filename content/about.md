@@ -5,7 +5,7 @@ type: "about"
 
 
 
-I am a curious and structured thinking person with a strong interest in understanding complex problems through data, automation and technology.
+This is my personal space where I showcase my projects, problem-solving journey, and the core technologies I have mastered.
 
 
 

@@ -2,6 +2,11 @@
    ABOUT PAGE
    ========================= */
 
+/* Tamanho da letra fonte do subtítulo */
+:root {
+  --portfolio-subtitle-size: 1.30rem;
+}
+
 /* Espaço abaixo do título principal */
 section#About h1 {
   margin-bottom: 1.4rem !important;
@@ -18,7 +23,7 @@ section#About .my-auto > p {
 #professional-interests,
 #education {
   font-family: "Open Sans", sans-serif !important;
-  font-size: 1rem !important;
+  font-size: var(--portfolio-subtitle-size) !important;
   font-weight: 700 !important;
   line-height: 1.4 !important;
 
@@ -127,4 +132,392 @@ section#About .my-auto > p {
   top: 1.25rem;
   right: 2rem;
   z-index: 10;
+}
+
+.project-content img[src*="n8n-pcd"] {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  margin: 1.5rem 0 2rem 0;
+}
+
+
+/* ==================================================
+   TOOLS LIST PAGE
+   ================================================== */
+
+.tools-container {
+  width: 100%;
+  max-width: none;
+}
+
+
+/* Header: title left / search right */
+
+.tools-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+
+  gap: 3rem;
+  width: 100%;
+
+  margin-bottom: 3rem;
+}
+
+.tools-intro {
+  font-size: 1.05rem;
+  line-height: 1.6;
+
+  margin-bottom: 0;
+}
+
+.tools-search-wrapper {
+  flex-shrink: 0;
+  padding-top: 0.5rem;
+}
+
+.tools-search {
+  width: 300px;
+
+  padding: 0.7rem 0.9rem;
+
+  font-family: "Open Sans", sans-serif;
+  font-size: 0.9rem;
+
+  border: 1px solid #ccd3da;
+  border-radius: 0.4rem;
+
+  outline: none;
+}
+
+.tools-search:focus {
+  border-color: #3B5875;
+  box-shadow: 0 0 0 3px rgba(59, 88, 117, 0.10);
+}
+
+
+/* Categories */
+
+.tools-group {
+  margin-bottom: 3.5rem;
+}
+
+.tools-group-title {
+  font-family: "Open Sans", sans-serif !important;
+
+  font-size: var(--portfolio-subtitle-size) !important;
+  line-height: 1.4 !important;
+  font-weight: 700 !important;
+
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+
+  color: #3B5875 !important;
+
+  margin-top: 0 !important;
+  margin-bottom: 1.25rem !important;
+}
+
+
+/* Four-column grid */
+
+.tools-grid {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr)) !important;
+
+  gap: 1.5rem !important;
+
+  width: 100%;
+}
+
+
+/* Tool card */
+
+.tool-tile {
+  min-width: 0;
+  min-height: 110px;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 1rem;
+
+  text-align: center;
+  text-decoration: none !important;
+
+  border: 1px solid #e1e5e9;
+  border-radius: 0.45rem;
+
+  background: #fff;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tool-tile:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+
+/* Tool name */
+
+.tool-name {
+  font-family: "Open Sans", sans-serif;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  color: #3B5875;
+
+  margin-bottom: 0.65rem;
+}
+
+
+/* Standardized icon box */
+
+.tool-icon {
+  display: block !important;
+
+  width: 38px !important;
+  height: 38px !important;
+
+  min-width: 38px !important;
+  min-height: 38px !important;
+
+  max-width: 38px !important;
+  max-height: 38px !important;
+
+  object-fit: contain !important;
+
+  margin: 0 auto !important;
+
+  transform: scale(var(--icon-scale, 1));
+}
+
+
+/* Search: no results */
+
+.tools-no-results {
+  display: none;
+
+  margin-top: 2rem;
+
+  font-size: 1rem;
+}
+
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+
+  .tools-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr)) !important;
+  }
+
+}
+
+@media (max-width: 800px) {
+
+  .tools-header {
+    flex-direction: column !important;
+    gap: 1.5rem;
+  }
+
+  .tools-search-wrapper,
+  .tools-search {
+    width: 100%;
+  }
+
+  .tools-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .tools-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+}
+
+
+/* ==================================================
+   TOOL DETAIL PAGE
+   ================================================== */
+
+.tool-page {
+  position: relative !important;
+  width: 100% !important;
+}
+
+.tool-page .tool-detail {
+  width: 100% !important;
+  max-width: 900px !important;
+  padding-top: 1rem !important;
+}
+
+
+/* --------------------------------
+   Back to Tools
+   -------------------------------- */
+
+.tool-page .back-to-tools-top {
+  position: absolute !important;
+
+  top: 1.25rem !important;
+  right: 2rem !important;
+  left: auto !important;
+
+  display: inline-block !important;
+
+  margin: 0 !important;
+
+  font-family: "Open Sans", sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+
+  color: #3B5875 !important;
+  text-decoration: none !important;
+
+  z-index: 10 !important;
+}
+
+
+/* --------------------------------
+   Tool header: icon + name
+   -------------------------------- */
+
+.tool-page .tool-detail-header {
+ 
+  margin: 2rem 0 3.5rem 0 !important;
+}
+
+
+/* Tool name */
+
+.tool-page .tool-detail-title {
+  margin: 0 !important;
+  padding: 0 !important;
+
+/*  font-size: 2.6rem !important;
+  line-height: 1.05 !important; */
+}
+
+
+/* --------------------------------
+   Information sections
+   -------------------------------- */
+
+.tool-page .tool-detail-section {
+  display: block !important;
+
+  margin: 0 0 2.75rem 0 !important;
+  padding: 0 !important;
+}
+
+
+/* CATEGORY / USED IN / DOCUMENTATION */
+
+.tool-page .tool-detail-label {
+  font-family: "Open Sans", sans-serif !important;
+
+  font-size: var(--portfolio-subtitle-size) !important;
+  line-height: 1.4 !important;
+
+  font-weight: 700 !important;
+
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+
+  color: #3B5875 !important;
+
+  margin: 0 0 0.8rem 0 !important;
+  padding: 0 !important;
+}
+
+
+/* Normal explanatory text */
+
+.tool-page .tool-detail-value {
+  font-family: "Open Sans", sans-serif !important;
+
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+
+  color: #6c757d !important;
+
+  margin: 0 !important;
+}
+
+
+/* Used in */
+
+.tool-page .tool-project-list {
+  display: flex !important;
+  flex-direction: column !important;
+
+  gap: 0.55rem !important;
+}
+
+.tool-page .tool-project-link {
+  display: block !important;
+  width: fit-content !important;
+
+  font-family: "Open Sans", sans-serif !important;
+  font-size: 1.05rem !important;
+  line-height: 1.5 !important;
+
+  color: #3B5875 !important;
+}
+
+.tool-project-no-link {
+  color: #6c757d !important;
+  cursor: default;
+}
+
+/* Documentation */
+
+.tool-page .tool-documentation-link {
+  display: inline-block !important;
+
+  font-family: "Open Sans", sans-serif !important;
+  font-size: 1.05rem !important;
+  line-height: 1.5 !important;
+
+  color: #3B5875 !important;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  .tool-page .back-to-tools-top {
+    position: static !important;
+
+    display: block !important;
+    text-align: right !important;
+
+    margin-bottom: 2rem !important;
+  }
+/*
+  .tool-page .tool-detail-title {
+    font-size: 2.2rem !important;
+  }*/
+
 }

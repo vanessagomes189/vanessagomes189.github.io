@@ -1,7 +1,7 @@
 ---
 title: "Bike Retail Data Lakehouse"
 description: "End-to-end data platform integrating transactional, streaming and external data into a lakehouse architecture for analytics and business intelligence."
-weight: 2
+weight: 4
 categories:
   - "Data Engineering"
   - "Data Analytics & BI"  

@@ -1,0 +1,94 @@
+{{ define "main" }}
+
+<section class="resume-section p-3 p-lg-5 tool-page">
+
+  <a href="{{ "tools/" | relURL }}"
+     class="back-to-tools back-to-tools-top">
+    ← Back to Tools
+  </a>
+
+  <div class="tool-detail">
+
+    {{ $tool := . }}
+    
+    <div class="tool-detail-header">
+
+      <h1 class="tool-detail-title">
+        {{ .Title }}
+      </h1>
+
+    </div>
+
+
+    {{ with .Params.category }}
+    <section class="tool-detail-section">
+
+      <h2 class="tool-detail-label">
+        Category
+      </h2>
+
+      <p class="tool-detail-value">
+        {{ . }}
+      </p>
+
+    </section>
+    {{ end }}
+
+
+    {{ with .Params.projects }}
+    <section class="tool-detail-section">
+
+      <h2 class="tool-detail-label">
+        Used In
+      </h2>
+
+      <div class="tool-project-list">
+
+        {{ range . }}
+
+          {{ if .url }}
+        
+            <a href="{{ .url | relURL }}"
+              class="tool-project-link">
+              {{ .title }}
+            </a>
+        
+          {{ else }}
+            <span class="tool-project-link tool-project-no-link">
+              {{ .title }}
+            </span>
+
+          {{ end }}
+        
+        {{ end }}
+
+      </div>
+
+    </section>
+    {{ end }}
+
+
+    {{ with .Params.docs }}
+    <section class="tool-detail-section">
+
+      <h2 class="tool-detail-label">
+        Documentation
+      </h2>
+
+      <a
+        href="{{ . }}"
+        target="_blank"
+        rel="noopener"
+        class="tool-documentation-link"
+      >
+        Official documentation ↗
+      </a>
+
+    </section>
+    {{ end }}
+
+  </div>
+
+</section>
+
+{{ end }}

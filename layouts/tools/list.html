@@ -1,0 +1,165 @@
+{{ define "main" }}
+
+<section class="resume-section p-3 p-lg-5 tools-page">
+
+  <div class="tools-container">
+
+    <div class="tools-header">
+
+      <div>
+        <h1 class="mb-2">Tools</h1>
+
+        <p class="tools-intro">
+          Technologies and tools I have worked with across data engineering,
+          analytics and AI projects.
+        </p>
+      </div>
+
+      <div class="tools-search-wrapper">
+        <input
+          id="tools-search"
+          class="tools-search"
+          type="search"
+          placeholder="Search tools..."
+          autocomplete="off"
+        >
+      </div>
+
+    </div>
+
+    {{ $categories := slice
+      "Programming & Querying"
+      "Databases & Storage"
+      "Data Engineering"
+      "AI & Machine Learning"
+      "AI & Automation"
+      "Testing & Data Quality"
+      "Code Quality & CI/CD"
+      "Analytics, Visualization & Apps"
+      "Development & Collaboration"
+    }}
+
+    {{ range $categories }}
+
+      {{ $category := . }}
+      {{ $tools := where $.Pages "Params.category" $category }}
+
+      {{ if gt (len $tools) 0 }}
+
+      <section class="tools-group">
+
+        <h2 class="tools-group-title">
+          {{ $category }}
+        </h2>
+
+        <div class="tools-grid">
+
+          {{ range sort $tools "Params.weight" "asc" }}
+
+          {{ $tool := . }}
+
+          <a
+            href="{{ .RelPermalink }}"
+            class="tool-tile"
+            data-tool="{{ lower .Title }}"
+          >
+
+            <div class="tool-name">
+              {{ .Title }}
+            </div>
+
+          {{ $tool := . }}
+
+          {{ with .Params.icon }}
+          <img
+            src="{{ . | relURL }}"
+            alt="{{ $tool.Title }}"
+            class="tool-icon"
+            style="--icon-scale: {{ $tool.Params.icon_scale | default 1 }};"
+          >
+          {{ end }}
+
+          </a>
+
+          {{ end }}
+
+        </div>
+
+      </section>
+
+      {{ end }}
+
+    {{ end }}
+
+    <p id="tools-no-results" class="tools-no-results">
+      No matching tools found.
+    </p>
+
+  </div>
+
+</section>
+
+<script>
+(function () {
+
+  const input = document.getElementById("tools-search");
+  const tiles = Array.from(document.querySelectorAll(".tool-tile"));
+  const groups = Array.from(document.querySelectorAll(".tools-group"));
+  const noResults = document.getElementById("tools-no-results");
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQuery = params.get("q") || "";
+
+  input.value = initialQuery;
+
+  function filterTools(query) {
+
+    const normalized = query.trim().toLowerCase();
+    let visible = 0;
+
+    tiles.forEach(tile => {
+
+      const toolName = tile.dataset.tool || "";
+
+      const matches =
+        normalized === "" ||
+        toolName.includes(normalized);
+
+      tile.style.display = matches ? "" : "none";
+
+      if (matches) visible++;
+    });
+
+    groups.forEach(group => {
+
+      const hasVisibleTools =
+        Array.from(group.querySelectorAll(".tool-tile"))
+        .some(tile => tile.style.display !== "none");
+
+      group.style.display = hasVisibleTools ? "" : "none";
+    });
+
+    noResults.style.display =
+      visible === 0 ? "block" : "none";
+
+    const url = new URL(window.location);
+
+    if (normalized) {
+      url.searchParams.set("q", query.trim());
+    } else {
+      url.searchParams.delete("q");
+    }
+
+    history.replaceState({}, "", url);
+  }
+
+  input.addEventListener("input", function () {
+    filterTools(this.value);
+  });
+
+  filterTools(initialQuery);
+
+})();
+</script>
+
+{{ end }}

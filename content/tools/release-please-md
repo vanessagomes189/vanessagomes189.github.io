@@ -1,0 +1,14 @@
+---
+title: "Release Please"
+category: "Code Quality & CI/CD"
+weight: 5
+icon: "/img/tools/release-please.svg"
+docs: "https://github.com/googleapis/release-please"
+
+projects:
+  - title: "Financial Instruments Data Pipeline"
+    url: "/projects/financial-instruments-data-pipeline/"
+    
+  - title: "MATIS Road Accident"
+    url: "/projects/matis/"
+---
