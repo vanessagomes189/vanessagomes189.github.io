@@ -3,7 +3,7 @@ title: "Azure"
 category: "Cloud"
 weight: 2
 icon: "/img/tools/azure.svg"
-icon_scale: 2.20
+icon_scale: 2.60
 docs: "https://azure.microsoft.com/"
 
 projects:
