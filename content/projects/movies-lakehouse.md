@@ -1,7 +1,7 @@
 ---
 title: "Cinema Data Lakehouse"
 description: "Data engineering and analytics project built on the Hadoop ecosystem, combining distributed data processing and SQL-based querying with business intelligence visualization."
-weight: 3
+weight: 4
 
 categories:
   - "Data Engineering"

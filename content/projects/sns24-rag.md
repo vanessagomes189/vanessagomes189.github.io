@@ -1,7 +1,7 @@
 ---
 title: "SNS24 RAG Assistant"
 description: "Retrieval-Augmented Generation project designed to provide contextual responses based on SNS24 information through an interactive application."
-weight: 6
+weight: 7
 
 categories:
   - "Artificial Intelligence"

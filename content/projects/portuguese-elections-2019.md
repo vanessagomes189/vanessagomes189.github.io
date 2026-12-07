@@ -1,7 +1,7 @@
 ---
 title: "Portuguese Legislative Elections 2019 Explorer"
 description: "Individual Python desktop application developed to interactively explore the results of the 2019 Portuguese Legislative Elections through a graphical user interface with filters, controls and data visualizations."
-weight: 7
+weight: 8
 
 categories:
   - "Data Analytics"
