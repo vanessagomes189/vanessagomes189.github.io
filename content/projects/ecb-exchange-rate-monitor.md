@@ -28,7 +28,17 @@ tags:
 
 This personal project implements a daily ECB exchange rate ingestion pipeline and an interactive Streamlit dashboard for monthly EUR exchange rate comparison, volatility analysis, and transaction cost simulation.
 
-It fetches daily reference rates from the European Central Bank (via the Frankfurter API), persists idempotent `raw` (JSON) and `curated` (Parquet) partitions by date locally or on Amazon S3, and provides a live public Streamlit demo (`https://ecb-fx-monitor-demo.streamlit.app`) backed by monthly Parquet datasets.
+Automated AWS pipeline that ingests daily ECB exchange rates, transforms raw JSON data into Parquet on Amazon S3, and feeds a live Streamlit dashboard ([https://ecb-fx-monitor-demo.streamlit.app](https://ecb-fx-monitor-demo.streamlit.app)).
+
+![ECB Exchange Rate Monitor — Dashboard Overview](/img/ECB_1.png)
+
+
+## Who It’s For
+
+* **Finance & Treasury Teams:** Monitor daily EUR exchange rates, compare periods, and estimate transaction cost impacts without relying on manual spreadsheets.
+* **Cross-Border Businesses & E-Commerce:** Track currency volatility across key markets to support pricing, budgeting, and timing of international payments.
+* **Data Engineers & Analytics Practitioners:** Use a clean reference example of an automated, serverless AWS ingestion pipeline (JSON to Parquet on S3) paired with an interactive Streamlit interface.
+
 
 ## AWS Stack Used
 
@@ -38,24 +48,24 @@ It fetches daily reference rates from the European Central Bank (via the Frankfu
 - **Amazon EventBridge Scheduler:** Triggers the daily ingestion schedule (`EcbFxDailySchedule`).
 - **Amazon CloudWatch:** Used to verify and inspect Lambda execution logs during end-to-end cloud validation.
 
-## What I Implemented
+![ECB Exchange Rate Monitor — Dashboard Overview](/img/ECB_2.png)
 
-- Resilient HTTP client with retries and backoff for fetching ECB reference rates (`USD`, `CNY`, `GBP`, `BRL`, `CHF`, `JPY`).
-- Idempotent date-partitioned ingestion (`year=YYYY/month=MM/day=DD`) writing raw JSON and typed Parquet files to local disk or Amazon S3.
-- Serverless AWS CDK stack (`EcbFxPipelineStack`) provisioning the private S3 bucket, Lambda function (`EcbFxIngestionFunction`), and daily schedule (`EcbFxDailySchedule`) in `eu-north-1`.
-- Pure analytical module (`src/ecb_fx/analytics.py`) for currency filtering, series summary statistics, sample standard deviation volatility, and baseline comparisons.
-- Interactive wide-layout Streamlit dashboard (`app/streamlit_app.py`) with Executive Snapshot metrics, Altair daily movement chart, daily percentage table, and Business Insights cost simulation.
-- Public demo deployment (`ecb-fx-demo`) hosting the Streamlit app, analytics module, and monthly Parquet datasets while keeping the full pipeline repository private.
-
-## Engineering Decisions
-
-- **Idempotency across local and S3 storage:** Checks existing local files or S3 objects before writing partitions so re-runs or non-trading days do not create duplicate or inconsistent outputs unless overwrite is explicitly enabled.
-- **Average-vs.-average movement in Business Insights:** Compares period mean rates (`target_mean` vs. `baseline_mean`) so currency movement and simulated transaction costs stay consistent, returning `0.00%` and `€0.00` when comparing the same period.
-- **Public demo mirror (`ecb-fx-demo`):** Publishes a lightweight demo repository with the Streamlit app, `analytics.py`, and monthly Parquet files while keeping the private pipeline codebase separated.
-- **Explicit `sys.path` setup for Streamlit Cloud:** Inserts `src` into `sys.path` in `app/streamlit_app.py` without relying on editable installation (`pyproject.toml` / `-e .`), avoiding build and TOML parsing issues in cloud deployments.
-- **Automated code quality and testing:** Runs `pytest`, `ruff`, and `mypy` checks to verify API error handling, Parquet schemas, idempotency, and analytical calculations.
 
 ## Testing & Quality
 
 - Unit tests with `pytest` covering API client behavior, storage idempotency, Parquet transformation, data quality rules, and analytics edge cases.
 - Code formatting and linting with `ruff`, static type checking with `mypy`, and CI workflows.
+
+
+## Application Demo
+
+<p>
+  <a href="/video/ecb_monitor.mp4" target="_blank">
+    Watch application demo ↗
+  </a>
+</p>
+
+<video controls style="width: 100%; max-width: 850px; display: block; margin: 1.5rem auto;">
+  <source src="/video/ecb_monitor.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
